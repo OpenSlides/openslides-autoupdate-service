@@ -4,6 +4,8 @@ github.com/OpenSlides/openslides-go v0.0.0-20261125153846-e386e7ae0d13 h1:tYm4Rz
 github.com/OpenSlides/openslides-go v0.0.0-20261125153846-e386e7ae0d13/go.mod h1:CXvs8XVq485RUauMKoM231HYSvik831n69+UrRu41+M=
 github.com/OpenSlides/openslides-go v0.0.0-20261130093058-ae4d73103281 h1:8vKIDcDVs8AaBUpo8Cu/69HLZfiWwq/vaRNYqO6r63Y=
 github.com/OpenSlides/openslides-go v0.0.0-20261130093058-ae4d73103281/go.mod h1:CXvs8XVq485RUauMKoM231HYSvik831n69+UrRu41+M=
+github.com/OpenSlides/openslides-go v0.0.0-20261202132952-ff9db6be2f7f h1:eJCqgHwuAz2rdrgC4aBFiiNY94QMburugQBRd3R87Uw=
+github.com/OpenSlides/openslides-go v0.0.0-20261202132952-ff9db6be2f7f/go.mod h1:CXvs8XVq485RUauMKoM231HYSvik831n69+UrRu41+M=
 github.com/alecthomas/assert/v2 v2.11.0 h1:2Q9r3ki8+JYXvGsDyBXwH3LcJ+WK5D0gc5E8vS6K3D0=
 github.com/alecthomas/assert/v2 v2.11.0/go.mod h1:Bze95FyfUr7x34QZrjL+XP+0qgp/zg8yS+TtBj1WA3k=
 github.com/alecthomas/kong v1.17.0 h1:f52BVWChYMDkMkCoqkEWRuFOk/K4B5LO7xIijeLJRdk=
