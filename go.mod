@@ -3,7 +3,7 @@ module github.com/OpenSlides/openslides-autoupdate-service
 go 1.26.0
 
 require (
-	github.com/OpenSlides/openslides-go v0.0.0-20261125181811-c57d1a8d8c59
+	github.com/OpenSlides/openslides-go v0.0.0-20261207091118-99e0a9a8a6e8
 	github.com/alecthomas/kong v1.17.0
 	github.com/klauspost/compress v1.20.5
 	github.com/ostcar/topic v0.7.0
