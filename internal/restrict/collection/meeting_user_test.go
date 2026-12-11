@@ -255,3 +255,65 @@ func TestMeetingUserModeE(t *testing.T) {
 		withElementID(20),
 	)
 }
+
+func TestMeetingUserModeF(t *testing.T) {
+	mode := collection.MeetingUser{}.Modes("F")
+
+	testCase(
+		"Without perms",
+		t,
+		mode,
+		false,
+		`---
+		user/2/id: 2
+		meeting_user/20:
+			user_id: 2
+			meeting_id: 5
+		`,
+		withElementID(20),
+	)
+
+	testCase(
+		"Without perms themselves",
+		t,
+		mode,
+		true,
+		`---
+		user/1/id: 1
+		meeting_user/20:
+			user_id: 1
+			meeting_id: 5
+		`,
+		withElementID(20),
+	)
+
+	testCase(
+		"user.can_see in the meeting",
+		t,
+		mode,
+		true,
+		`---
+		user/2/id: 2
+		meeting_user/20:
+			user_id: 2
+			meeting_id: 5
+		`,
+		withPerms(5, perm.UserCanSee),
+		withElementID(20),
+	)
+
+	testCase(
+		"user.can_see not in the meeting",
+		t,
+		mode,
+		false,
+		`---
+		user/2/id: 2
+		meeting_user/20:
+			user_id: 2
+			meeting_id: 404
+		`,
+		withPerms(5, perm.UserCanSee),
+		withElementID(20),
+	)
+}
