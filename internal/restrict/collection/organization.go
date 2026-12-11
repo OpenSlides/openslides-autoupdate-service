@@ -23,6 +23,8 @@ import (
 // or CML `can_manage` in any committee.
 //
 // Mode D: The user is superadmin.
+//
+// Mode F: The user is orgaadmin.
 type Organization struct{}
 
 // Name returns the collection name.
@@ -48,6 +50,8 @@ func (o Organization) Modes(mode string) FieldRestricter {
 		return o.modeE
 	case "D":
 		return o.modeD
+	case "F":
+		return o.modeF
 	}
 	return nil
 }
@@ -95,6 +99,23 @@ func (Organization) modeD(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([
 	}
 
 	if isSuperadmin {
+		return ids, nil
+	}
+	return nil, nil
+}
+
+func (Organization) modeF(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([]int, error) {
+	requestUser, err := perm.RequestUserFromContext(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("getting request user: %w", err)
+	}
+
+	isOrgaadmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
+	if err != nil {
+		return nil, fmt.Errorf("checking for superadmin: %w", err)
+	}
+
+	if isOrgaadmin {
 		return ids, nil
 	}
 	return nil, nil
