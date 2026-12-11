@@ -38,6 +38,10 @@ import (
 // Mode E: Y can see these fields if
 //   - Y has the permissoin can_see_sensible_data or
 //   - Y is the related user.
+//
+// Mode F: Y can see these fields if
+//   - Y has the user.can_see in the meeting
+//   - Y is the related user.
 type MeetingUser struct{}
 
 // Name returns the collection name.
@@ -71,6 +75,9 @@ func (m MeetingUser) Modes(mode string) FieldRestricter {
 
 	case "E":
 		return m.modeE
+
+	case "F":
+		return m.modeF
 
 	}
 	return nil
@@ -309,6 +316,32 @@ func (m MeetingUser) modeE(ctx context.Context, ds *dsfetch.Fetch, meetingUserID
 		}
 
 		if perms.Has(perm.UserCanSeeSensitiveData) {
+			return idsInMeeting, nil
+		}
+
+		return eachRelationField(ctx, ds.MeetingUser_UserID, idsInMeeting, func(userID int, ids []int) ([]int, error) {
+			if userID == requestUser {
+				return ids, nil
+			}
+
+			return nil, nil
+		})
+	})
+}
+
+func (m MeetingUser) modeF(ctx context.Context, ds *dsfetch.Fetch, meetingUserIDs ...int) ([]int, error) {
+	requestUser, err := perm.RequestUserFromContext(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("getting request user: %w", err)
+	}
+
+	return eachMeeting(ctx, ds, m, meetingUserIDs, func(meetingID int, idsInMeeting []int) ([]int, error) {
+		perms, err := perm.FromContext(ctx, meetingID)
+		if err != nil {
+			return nil, fmt.Errorf("getting permission: %w", err)
+		}
+
+		if perms.Has(perm.UserCanSee) {
 			return idsInMeeting, nil
 		}
 
