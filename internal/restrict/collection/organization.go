@@ -24,7 +24,7 @@ import (
 //
 // Mode D: The user is superadmin.
 //
-// Mode F: The user is orgaadmin.
+// Mode F: The user is orgaadmin or superadmin.
 type Organization struct{}
 
 // Name returns the collection name.
@@ -112,10 +112,14 @@ func (Organization) modeF(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([
 
 	isOrgaadmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
 	if err != nil {
+		return nil, fmt.Errorf("checking for orgaadmin: %w", err)
+	}
+	isSuperadmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelSuperadmin)
+	if err != nil {
 		return nil, fmt.Errorf("checking for superadmin: %w", err)
 	}
 
-	if isOrgaadmin {
+	if isOrgaadmin || isSuperadmin {
 		return ids, nil
 	}
 	return nil, nil
