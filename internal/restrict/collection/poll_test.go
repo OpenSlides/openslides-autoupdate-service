@@ -532,3 +532,64 @@ func TestPollModeD(t *testing.T) {
 		withPerms(30, perm.ListOfSpeakersCanManage),
 	)
 }
+
+func TestPollModeE(t *testing.T) {
+	f := collection.Poll{}.Modes("E")
+
+	testCase(
+		"can see poll and user.can_see",
+		t,
+		f,
+		true,
+		`---
+		poll/1:
+			meeting_id: 30
+			content_object_id: topic/5
+
+		topic/5:
+			meeting_id: 30
+			agenda_item_id: 3
+
+		agenda_item/3/meeting_id: 30
+		`,
+		withPerms(30, perm.AgendaItemCanSee, perm.UserCanSee),
+	)
+
+	testCase(
+		"can see poll but no user.can_see",
+		t,
+		f,
+		false,
+		`---
+		poll/1:
+			meeting_id: 30
+			content_object_id: topic/5
+
+		topic/5:
+			meeting_id: 30
+			agenda_item_id: 3
+
+		agenda_item/3/meeting_id: 30
+		`,
+		withPerms(30, perm.AgendaItemCanSee),
+	)
+
+	testCase(
+		"has user.can_see but can not see poll",
+		t,
+		f,
+		false,
+		`---
+		poll/1:
+			meeting_id: 30
+			content_object_id: topic/5
+
+		topic/5:
+			meeting_id: 30
+			agenda_item_id: 3
+
+		agenda_item/3/meeting_id: 30
+		`,
+		withPerms(30, perm.UserCanSee),
+	)
+}

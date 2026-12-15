@@ -23,8 +23,6 @@ import (
 //	  There exists an option which Y can see and X is the linked content object.
 //	  There exists an assignment candidate which Y can see and X is the linked user.
 //	  There exists a speaker which Y can see and X is the linked user.
-//	  There exists a poll where Y can see the poll/voted_ids and X is part of that list.
-//	  There exists a vote which Y can see and X is linked in user_id or delegated_user_id.
 //	  There exists a chat_message which Y can see and X has sent it (specified by chat_message/user_id).
 //
 // Mode A: Can see.
@@ -39,6 +37,10 @@ import (
 //
 // Mode E: Y can see these fields if
 //   - Y has the permissoin can_see_sensible_data or
+//   - Y is the related user.
+//
+// Mode F: Y can see these fields if
+//   - Y has the user.can_see in the meeting
 //   - Y is the related user.
 type MeetingUser struct{}
 
@@ -73,6 +75,9 @@ func (m MeetingUser) Modes(mode string) FieldRestricter {
 
 	case "E":
 		return m.modeE
+
+	case "F":
+		return m.modeF
 
 	}
 	return nil
@@ -239,20 +244,6 @@ func (MeetingUser) RequiredObjects(ctx context.Context, ds *dsfetch.Fetch) []Use
 		},
 
 		{
-			"poll voted",
-			ds.User_PollVotedIDs,
-			Collection(ctx, Poll{}.Name()).Modes("A"),
-			true,
-		},
-
-		{
-			"vote user",
-			ds.User_VoteIDs,
-			Collection(ctx, Vote{}.Name()).Modes("A"),
-			true,
-		},
-
-		{
 			"chat messages",
 			ds.MeetingUser_ChatMessageIDs,
 			Collection(ctx, ChatMessage{}.Name()).Modes("A"),
@@ -325,6 +316,32 @@ func (m MeetingUser) modeE(ctx context.Context, ds *dsfetch.Fetch, meetingUserID
 		}
 
 		if perms.Has(perm.UserCanSeeSensitiveData) {
+			return idsInMeeting, nil
+		}
+
+		return eachRelationField(ctx, ds.MeetingUser_UserID, idsInMeeting, func(userID int, ids []int) ([]int, error) {
+			if userID == requestUser {
+				return ids, nil
+			}
+
+			return nil, nil
+		})
+	})
+}
+
+func (m MeetingUser) modeF(ctx context.Context, ds *dsfetch.Fetch, meetingUserIDs ...int) ([]int, error) {
+	requestUser, err := perm.RequestUserFromContext(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("getting request user: %w", err)
+	}
+
+	return eachMeeting(ctx, ds, m, meetingUserIDs, func(meetingID int, idsInMeeting []int) ([]int, error) {
+		perms, err := perm.FromContext(ctx, meetingID)
+		if err != nil {
+			return nil, fmt.Errorf("getting permission: %w", err)
+		}
+
+		if perms.Has(perm.UserCanSee) {
 			return idsInMeeting, nil
 		}
 
