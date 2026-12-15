@@ -114,12 +114,7 @@ func (Organization) modeF(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([
 	if err != nil {
 		return nil, fmt.Errorf("checking for orgaadmin: %w", err)
 	}
-	isSuperadmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelSuperadmin)
-	if err != nil {
-		return nil, fmt.Errorf("checking for superadmin: %w", err)
-	}
-
-	if isOrgaadmin || isSuperadmin {
+	if isOrgaadmin {
 		return ids, nil
 	}
 	return nil, nil
