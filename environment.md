@@ -19,10 +19,6 @@ The Service uses the following environment variables:
 * `DATABASE_NOTIFY_PORT`: Postgres Port for notify. The default is `DATABASE_PORT`.
 * `DATABASE_NOTIFY_NAME`: Postgres Database for notify. The default is `DATABASE_NAME`.
 * `DATABASE_NOTIFY_USER`: Postgres User for notify. The default is `DATABASE_USER`.
-* `VOTE_PROTOCOL`: Protocol of the vote-service. The default is `http`.
-* `VOTE_HOST`: Host of the vote-service. The default is `localhost`.
-* `VOTE_PORT`: Port of the vote-service. The default is `9013`.
-* `DEBUG_HAS_VOTED_USER_IDS`: Enable Debug message for an error from May 2025. The default is `false`.
 * `MESSAGE_BUS_HOST`: Host of the redis server. The default is `localhost`.
 * `MESSAGE_BUS_PORT`: Port of the redis server. The default is `6379`.
 * `AUTH_PROTOCOL`: Protocol of the auth service. The default is `http`.
