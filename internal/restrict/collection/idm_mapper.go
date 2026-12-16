@@ -9,23 +9,23 @@ import (
 	"github.com/OpenSlides/openslides-go/perm"
 )
 
-// IdmMapper handels restrictions of the collection idm_mapper.
+// IDMMapper handels restrictions of the collection idm_mapper.
 //
-// Mode A: Only organization admins can see the entry.
-type IdmMapper struct{}
+// Mode A: Only organization manager can see the entry.
+type IDMMapper struct{}
 
 // Name returns the collection name.
-func (i IdmMapper) Name() string {
+func (i IDMMapper) Name() string {
 	return "idm_mapper"
 }
 
 // MeetingID returns the meetingID for the object.
-func (i IdmMapper) MeetingID(ctx context.Context, ds *dsfetch.Fetch, id int) (int, bool, error) {
+func (i IDMMapper) MeetingID(ctx context.Context, ds *dsfetch.Fetch, id int) (int, bool, error) {
 	return 0, false, nil
 }
 
 // Modes returns the field restricters for the collection.
-func (i IdmMapper) Modes(mode string) FieldRestricter {
+func (i IDMMapper) Modes(mode string) FieldRestricter {
 	switch mode {
 	case "A":
 		return i.see
@@ -33,18 +33,18 @@ func (i IdmMapper) Modes(mode string) FieldRestricter {
 	return nil
 }
 
-func (i IdmMapper) see(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([]int, error) {
+func (i IDMMapper) see(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([]int, error) {
 	requestUser, err := perm.RequestUserFromContext(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("getting request user: %w", err)
 	}
 
-	isOrgaAdmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
+	isOrgaManager, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
 	if err != nil {
-		return nil, fmt.Errorf("checking for superadmin: %w", err)
+		return nil, fmt.Errorf("checking for orga manager: %w", err)
 	}
 
-	if isOrgaAdmin {
+	if isOrgaManager {
 		return ids, nil
 	}
 
