@@ -9,23 +9,23 @@ import (
 	"github.com/OpenSlides/openslides-go/perm"
 )
 
-// IdmCondition handels restrictions of the collection idm_condition.
+// IDMCondition handels restrictions of the collection idm_condition.
 //
-// Mode A: Only organization admins can see the entry.
-type IdmCondition struct{}
+// Mode A: Only organization manager can see the entry.
+type IDMCondition struct{}
 
 // Name returns the collection name.
-func (i IdmCondition) Name() string {
+func (i IDMCondition) Name() string {
 	return "idm_condition"
 }
 
 // MeetingID returns the meetingID for the object.
-func (i IdmCondition) MeetingID(ctx context.Context, ds *dsfetch.Fetch, id int) (int, bool, error) {
+func (i IDMCondition) MeetingID(ctx context.Context, ds *dsfetch.Fetch, id int) (int, bool, error) {
 	return 0, false, nil
 }
 
 // Modes returns the field restricters for the collection.
-func (i IdmCondition) Modes(mode string) FieldRestricter {
+func (i IDMCondition) Modes(mode string) FieldRestricter {
 	switch mode {
 	case "A":
 		return i.see
@@ -33,18 +33,18 @@ func (i IdmCondition) Modes(mode string) FieldRestricter {
 	return nil
 }
 
-func (i IdmCondition) see(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([]int, error) {
+func (i IDMCondition) see(ctx context.Context, ds *dsfetch.Fetch, ids ...int) ([]int, error) {
 	requestUser, err := perm.RequestUserFromContext(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("getting request user: %w", err)
 	}
 
-	isOrgaAdmin, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
+	isOrgaManager, err := perm.HasOrganizationManagementLevel(ctx, ds, requestUser, dstypes.User_OrganizationManagementLevelCanManageOrganization)
 	if err != nil {
-		return nil, fmt.Errorf("checking for superadmin: %w", err)
+		return nil, fmt.Errorf("checking for orga manager: %w", err)
 	}
 
-	if isOrgaAdmin {
+	if isOrgaManager {
 		return ids, nil
 	}
 
