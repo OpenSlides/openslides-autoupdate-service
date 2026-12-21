@@ -526,4 +526,7 @@ var collectionOrder = map[string]int{
 	"history_entry":                    53,
 	"history_position":                 54,
 	"meeting_poll_setting":             55,
+	"idm_condition":                    56,
+	"idm_mapper":                       57,
+	"idm_mapping":                      58,
 }

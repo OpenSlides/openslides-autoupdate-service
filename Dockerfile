@@ -1,6 +1,6 @@
 ARG CONTEXT=prod
 
-FROM golang:1.27.4-alpine AS base
+FROM golang:1.27.5-alpine AS base
 
 ## Setup
 ARG CONTEXT

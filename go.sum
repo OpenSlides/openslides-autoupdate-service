@@ -1,7 +1,7 @@
 github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
 github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
-github.com/OpenSlides/openslides-go v0.0.0-20261216174243-70a9b73bccd9 h1:gOog9R22GsytRuafVWo2s7Gd80tjWUl0sm3HIjCNoxY=
-github.com/OpenSlides/openslides-go v0.0.0-20261216174243-70a9b73bccd9/go.mod h1:jwFsKuEcSd/I+Hhtt0EZcyvP8B0qtpw8uMwWwjYE1Sg=
+github.com/OpenSlides/openslides-go v0.0.0-20261217125245-ac1a058f15bb h1:uWNoszvW+/Bqxn7yi1ImZUV0NyLf0mSRpMiTsl0YKh8=
+github.com/OpenSlides/openslides-go v0.0.0-20261217125245-ac1a058f15bb/go.mod h1:jwFsKuEcSd/I+Hhtt0EZcyvP8B0qtpw8uMwWwjYE1Sg=
 github.com/alecthomas/assert/v2 v2.11.0 h1:2Q9r3ki8+JYXvGsDyBXwH3LcJ+WK5D0gc5E8vS6K3D0=
 github.com/alecthomas/assert/v2 v2.11.0/go.mod h1:Bze95FyfUr7x34QZrjL+XP+0qgp/zg8yS+TtBj1WA3k=
 github.com/alecthomas/kong v1.17.0 h1:f52BVWChYMDkMkCoqkEWRuFOk/K4B5LO7xIijeLJRdk=

@@ -21,6 +21,8 @@ import (
 // Mode B: Contains the fields to see the result of a poll. If the poll is
 // published, the user has to be able to see the poll. If it is not published,
 // he needs the permission `.can_see_polls` on the content object.
+//
+// Mode E: The user can see the poll and the user has the permission `user.can_see`.
 type Poll struct{}
 
 // Name returns the collection name.
@@ -45,6 +47,8 @@ func (p Poll) Modes(mode string) FieldRestricter {
 		return p.see
 	case "B":
 		return p.modeB
+	case "E":
+		return p.modeE
 	}
 	return nil
 }
@@ -174,4 +178,13 @@ func (p Poll) modeB(ctx context.Context, ds *dsfetch.Fetch, pollIDs ...int) ([]i
 	}
 
 	return allowed, nil
+}
+
+func (p Poll) modeE(ctx context.Context, ds *dsfetch.Fetch, pollIDs ...int) ([]int, error) {
+	see, err := p.see(ctx, ds, pollIDs...)
+	if err != nil {
+		return nil, fmt.Errorf("checking see: %w", err)
+	}
+
+	return meetingPerm(ctx, ds, p, see, perm.UserCanSee)
 }
