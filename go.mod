@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/OpenSlides/openslides-go v0.0.0-20261216193030-b04a4fec590c
 	github.com/alecthomas/kong v1.17.0
-	github.com/klauspost/compress v1.20.5
+	github.com/klauspost/compress v1.21.0
 	github.com/ostcar/topic v0.7.0
 	github.com/zeebo/xxh3 v1.2.1
 )
